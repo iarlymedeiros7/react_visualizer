@@ -1,0 +1,57 @@
+# Logs
+logs
+*.log
+server-debug.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies & Build outputs
+node_modules
+server/node_modules
+dist
+dist-ssr
+build/
+cpp_engine/build/
+*.local
+
+# Generated renders, temporary uploads & media files
+exports/
+server/exports/
+uploads/
+server/uploads/
+temp/
+*.mp4
+*.webm
+*.wav
+*.mp3
+*.m4a
+
+# Local backups & scratch snapshots
+backups/
+src_backup_*/
+_temp_layout_backup/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables
+.env
+.env.*
+
+# System files
+Thumbs.db
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
