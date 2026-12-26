@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IAmedeiros Pulse — Estúdio WebGL de Visualização de Áudio</title>
+  <title>IAmedeiros Pulse — Real-Time WebGL Audio Visualizer Studio</title>
   <style>
     :root {
       --bg: #050811;
@@ -342,133 +342,133 @@
     <header>
       <div class="brand"><span class="dot"></span>IAmedeiros <span style="color:var(--emerald)">Pulse</span></div>
       <nav class="nav-links">
-        <a href="#cena-real">Cena Real</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#motores">Motores GPU</a>
-        <a href="#inicio-rapido">Como rodar</a>
+        <a href="#live-demo">Live Demo</a>
+        <a href="#features">Features</a>
+        <a href="#engines">GPU Engines</a>
+        <a href="#quick-start">Quick Start</a>
       </nav>
     </header>
 
     <main class="hero">
       <div class="hero-copy">
         <div class="pill">React 19 · WebGL GLSL · WebCodecs MP4</div>
-        <h1>Transforme áudio em arte viva na GPU</h1>
+        <h1>Turn audio into living GPU art</h1>
         <p class="subtitle">
-          Visualizador de música e gerador de vídeos em tempo real com shaders fluidos, partículas orgânicas,
-          seletor de bandas por camada, Chroma Key e exportação local em MP4.
+          Real-time music visualizer and video studio with fluid shaders, organic particles,
+          per-layer frequency bands, Chroma Key, and local MP4 export.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#inicio-rapido">Começar agora</a>
-          <a class="btn btn-ghost" href="#motores">Explorar efeitos</a>
+          <a class="btn btn-primary" href="#quick-start">Get started</a>
+          <a class="btn btn-ghost" href="#engines">Explore engines</a>
         </div>
       </div>
       <div class="hero-stage-spacer">
-        <div class="mode-switch" role="tablist" aria-label="Modo de demonstração">
-          <button class="mode-btn active" data-mode="orb">Orbe Cápsula</button>
-          <button class="mode-btn" data-mode="aurora">Fitas Aurora</button>
-          <button class="mode-btn" data-mode="jelly">Gelatina Viva</button>
-          <button class="mode-btn" data-mode="worship">Luz Celestial</button>
+        <div class="mode-switch" role="tablist" aria-label="Demo visual mode">
+          <button class="mode-btn active" data-mode="orb">Capsule Orb</button>
+          <button class="mode-btn" data-mode="aurora">Aurora Ribbons</button>
+          <button class="mode-btn" data-mode="jelly">Living Jelly</button>
+          <button class="mode-btn" data-mode="worship">Celestial Light</button>
         </div>
       </div>
     </main>
 
-    <section id="cena-real">
-      <h2 class="sec-title">Cena Real da Aplicação</h2>
-      <p class="sec-sub">Captura direta do motor WebGL pulsando ao vivo com áudio sintetizado (118 BPM) — zero mockups.</p>
+    <section id="live-demo">
+      <h2 class="sec-title">Real App Preview</h2>
+      <p class="sec-sub">Captured straight from the live WebGL engine reacting to a synthesized groove (118 BPM) — zero mockups.</p>
       <div class="real-stage">
-        <img src="../assets/pulse-live-demo.gif" alt="IAmedeiros Pulse — Orbe Vórtice de Partículas pulsando ao vivo" loading="eager" />
+        <img src="../assets/pulse-live-demo.gif" alt="IAmedeiros Pulse — Particle Vortex Orb pulsing live" loading="eager" />
       </div>
       <div class="real-grid">
         <figure class="shot-card">
-          <img src="../assets/orb-morph-live.gif" alt="Orbe Morph Líquido" loading="lazy" />
-          <figcaption class="shot-cap">Orbe Morph Líquido<span>Ondas aditivas ouro, verde &amp; rubi em morph 360°</span></figcaption>
+          <img src="../assets/orb-morph-live.gif" alt="Liquid Morph Orb" loading="lazy" />
+          <figcaption class="shot-cap">Liquid Morph Orb<span>Additive gold, green &amp; ruby waves in 360° morph</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="../assets/scene-orb-vortex.png" alt="Orbe Vórtice de Partículas" loading="lazy" />
-          <figcaption class="shot-cap">Orbe Vórtice de Partículas<span>Anel líquido no pico do grave com partículas orbitais</span></figcaption>
+          <img src="../assets/scene-orb-vortex.png" alt="Particle Vortex Orb" loading="lazy" />
+          <figcaption class="shot-cap">Particle Vortex Orb<span>Liquid ring at bass peak with orbiting glow particles</span></figcaption>
         </figure>
         <figure class="shot-card">
           <img src="../assets/scene-shockwave.png" alt="Shockwave Trap" loading="lazy" />
-          <figcaption class="shot-cap">Shockwave Trap<span>Barras cápsula neon &amp; impacto no grave</span></figcaption>
+          <figcaption class="shot-cap">Shockwave Trap<span>Neon capsule bars &amp; bass shockwave impact</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="../assets/scene-lava.png" alt="Lava Lamp Gelatina" loading="lazy" />
-          <figcaption class="shot-cap">Lava Lamp — Gelatina Translúcida<span>Metaballs GLSL com fusão suave (smin)</span></figcaption>
+          <img src="../assets/scene-lava.png" alt="Lava Lamp Jelly" loading="lazy" />
+          <figcaption class="shot-cap">Lava Lamp — Translucent Jelly<span>GLSL metaballs with smooth minimum blending (smin)</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="../assets/scene-worship.png" alt="Adoração Celestial" loading="lazy" />
-          <figcaption class="shot-cap">Adoração Celestial<span>Raios de luz dourados &amp; ondas de seda</span></figcaption>
+          <img src="../assets/scene-worship.png" alt="Celestial Worship" loading="lazy" />
+          <figcaption class="shot-cap">Celestial Worship<span>Golden god rays &amp; soft echoing silk waves</span></figcaption>
         </figure>
         <figure class="shot-card">
-          <img src="../assets/scene-aurora.png" alt="Fitas Aurora" loading="lazy" />
-          <figcaption class="shot-cap">Fitas Aurora — Seda Cósmica<span>Cortinas fluidas luminosas reativas</span></figcaption>
+          <img src="../assets/scene-aurora.png" alt="Aurora Ribbons" loading="lazy" />
+          <figcaption class="shot-cap">Aurora Ribbons — Cosmic Silk<span>Audio-reactive luminous silk curtains</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="recursos">
-      <h2 class="sec-title">Feito para criadores de vídeo e música</h2>
-      <p class="sec-sub">Tudo processado localmente no navegador com aceleração de hardware e texturas procedurais 100% offline.</p>
+    <section id="features">
+      <h2 class="sec-title">Built for video &amp; music creators</h2>
+      <p class="sec-sub">Everything runs locally in your browser with hardware acceleration and 100% offline procedural textures.</p>
       <div class="grid">
         <div class="card">
-          <span class="badge b-em">Áudio DSP</span>
-          <h3>Bandas por camada</h3>
-          <p>Escolha <strong>Todas</strong>, <strong>Beat</strong>, <strong>Grave</strong>, <strong>Médio</strong> ou <strong>Agudo</strong> individualmente em cada onda, partícula ou efeito.</p>
+          <span class="badge b-em">Audio DSP</span>
+          <h3>Per-layer frequency bands</h3>
+          <p>Route <strong>All</strong>, <strong>Beat</strong>, <strong>Bass</strong>, <strong>Mid</strong>, or <strong>High</strong> independently to every wave, particle system, or shader layer.</p>
         </div>
         <div class="card">
-          <span class="badge b-cy">Vídeo & Chroma</span>
-          <h3>Fundo MP4/WebM + Chroma Key</h3>
-          <p>Carregue vídeos em loop no fundo com velocidade e recorte, ou ative fundo verde/azul/preto para editar no Premiere ou CapCut.</p>
+          <span class="badge b-cy">Video &amp; Chroma</span>
+          <h3>MP4/WebM Backdrop + Chroma Key</h3>
+          <p>Load looping videos with custom speed and crop, or enable green/blue/black Chroma Key for clean compositing in Premiere or CapCut.</p>
         </div>
         <div class="card">
           <span class="badge b-vi">Cinema FX</span>
-          <h3>Atmosfera cinematográfica</h3>
-          <p>God Rays rotativos, Shockwave no grave, Camera Shake, Bass Zoom, Glitch, Scanlines, Grão de Filme e Vinheta óptica.</p>
+          <h3>Cinematic atmosphere</h3>
+          <p>Rotating God Rays, bass Shockwaves, Camera Shake, Bass Zoom, Glitch, VHS Scanlines, Film Grain, and optical Vignette.</p>
         </div>
         <div class="card">
-          <span class="badge b-am">Exportação</span>
-          <h3>MP4 rápido com WebCodecs</h3>
-          <p>Renderização direta via GPU com <code>mp4-muxer</code> em 16:9, 9:16 ou 1:1 — ou via servidor local Node + FFmpeg.</p>
+          <span class="badge b-am">Export</span>
+          <h3>Fast WebCodecs MP4</h3>
+          <p>GPU-accelerated encoding directly in the browser with <code>mp4-muxer</code> in 16:9, 9:16, or 1:1 — or optional Node + FFmpeg.</p>
         </div>
       </div>
     </section>
 
-    <section id="motores">
-      <h2 class="sec-title">30 Presets Originais & Motores GPU</h2>
-      <p class="sec-sub">Combine camadas livremente, edite paletas de cores e alterne entre dezenas de estilos modulares.</p>
+    <section id="engines">
+      <h2 class="sec-title">30 Original Presets &amp; GPU Engines</h2>
+      <p class="sec-sub">Stack layers freely, customize palettes, and switch between modular visual engines in real time.</p>
       <div class="grid">
         <div class="card">
-          <span class="badge b-cy">Ondas</span>
-          <h3>8 modos de espectro</h3>
-          <p>Onda líquida em morph, Barras, Round, Sharp, Cápsula Neon, Peak-Hold, Dual Mirror e Osciloscópio real PCM.</p>
+          <span class="badge b-cy">Waves</span>
+          <h3>8 spectrum modes</h3>
+          <p>Liquid morph wave, Bars, Round, Sharp, Neon Capsules, Peak-Hold, Dual Mirror, and a real PCM Oscilloscope.</p>
         </div>
         <div class="card">
-          <span class="badge b-vi">Bio-Fluidos</span>
-          <h3>Metaballs & Ameba GLSL</h3>
-          <p>Gelatina translúcida com fusão suave (<code>smin</code>), membrana elástica 360°, gotas viscosas e sinapses de plasma.</p>
+          <span class="badge b-vi">Bio-Fluids</span>
+          <h3>GLSL Metaballs &amp; Amoeba</h3>
+          <p>Translucent jelly with smooth fusion (<code>smin</code>), 360° elastic membranes, gooey orbiters, and plasma synapses.</p>
         </div>
         <div class="card">
-          <span class="badge b-em">Partículas</span>
-          <h3>Movimento orgânico</h3>
-          <p>Névoa <em>Simplex Noise</em>, partículas fervendo, órbita central, fogos no beat, hélice DNA 3D, chuva digital e fitas aurora.</p>
+          <span class="badge b-em">Particles</span>
+          <h3>Organic motion</h3>
+          <p><em>Simplex Noise</em> mist, boiling embers, orbital vortices, beat fireworks, 3D DNA helix, digital rain, and aurora ribbons.</p>
         </div>
       </div>
     </section>
 
-    <section id="inicio-rapido">
-      <h2 class="sec-title">Execute em segundos</h2>
-      <p class="sec-sub">Zero dependências externas de imagem — tudo roda direto do repositório.</p>
+    <section id="quick-start">
+      <h2 class="sec-title">Run in seconds</h2>
+      <p class="sec-sub">Zero external image dependencies — runs straight from the repository.</p>
       <div class="code-box">
-        <span class="cm"># Instalar dependências</span><br/>
+        <span class="cm"># Install dependencies</span><br/>
         npm install<br/><br/>
-        <span class="cm"># Subir frontend em tempo real (:1212)</span><br/>
+        <span class="cm"># Start real-time studio (:1212)</span><br/>
         npm run dev<br/><br/>
-        <span class="cm"># Build de produção</span><br/>
+        <span class="cm"># Production build</span><br/>
         npm run build
       </div>
     </section>
 
-    <footer>IAmedeiros Pulse · Renderização WebGL em tempo real · Licença Apache 2.0</footer>
+    <footer>IAmedeiros Pulse · Real-time WebGL Audio Visualizer · Apache License 2.0</footer>
   </div>
 
   <script>
