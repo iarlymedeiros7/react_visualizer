@@ -31,8 +31,12 @@ O **IAmedeiros Pulse** é um gerador de vídeos musicais e visualizador de áudi
 Captura direta do motor **WebGL** pulsando ao vivo com áudio sintetizado (`118 BPM`), sem filtros externos:
 
 <p align="center">
-  <img src="./assets/pulse-live-demo.gif" alt="IAmedeiros Pulse — Cena real pulsando ao vivo no WebGL" width="88%" />
+  <img src="./assets/pulse-live-demo.gif" alt="IAmedeiros Pulse — Orbe Vórtice de Partículas pulsando ao vivo no WebGL" width="88%" />
 </p>
+
+| Orbe Morph Líquido (Ouro, Verde & Rubi) | Orbe Vórtice de Partículas (Multi-Cores) |
+| :---: | :---: |
+| ![Orbe Morph Líquido animado](./assets/orb-morph-live.gif) | ![Orbe Vórtice de Partículas no pico do grave](./assets/scene-orb-vortex.png) |
 
 | Shockwave Trap (Cápsula Neon) | Lava Lamp (Gelatina Translúcida) |
 | :---: | :---: |
@@ -106,4 +110,4 @@ src/
 
 ## Licença
 
-Uso privado — todos os direitos reservados.
+Distribuído sob a licença **Apache License 2.0** — veja o arquivo [`LICENSE`](./LICENSE) para detalhes.
