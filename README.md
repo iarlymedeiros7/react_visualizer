@@ -22,6 +22,30 @@
 
 O **IAmedeiros Pulse** é um gerador de vídeos musicais e visualizador de áudio em tempo real feito com **React 19**, **TypeScript**, **Vite** e **WebGL (GLSL)**. Todo o processamento gráfico e a exportação em **MP4** acontecem localmente na máquina do usuário, com **texturas procedurais 100% offline** (zero dependências externas de imagem).
 
+<p align="center">
+  <img src="./assets/wave-divider.svg" alt="" width="100%" />
+</p>
+
+## Cena Real da Aplicação
+
+Captura direta do motor **WebGL** pulsando ao vivo com áudio sintetizado (`118 BPM`), sem filtros externos:
+
+<p align="center">
+  <img src="./assets/pulse-live-demo.gif" alt="IAmedeiros Pulse — Cena real pulsando ao vivo no WebGL" width="88%" />
+</p>
+
+| Shockwave Trap (Cápsula Neon) | Lava Lamp (Gelatina Translúcida) |
+| :---: | :---: |
+| ![Shockwave Trap — Impacto no Grave](./assets/scene-shockwave.png) | ![Lava Lamp — Gelatina Translúcida](./assets/scene-lava.png) |
+
+| Adoração Celestial (Raios Dourados) | Fitas Aurora (Seda Cósmica) |
+| :---: | :---: |
+| ![Adoração Celestial — Luz & Ouro Sagrado](./assets/scene-worship.png) | ![Fitas Aurora — Seda Cósmica](./assets/scene-aurora.png) |
+
+<p align="center">
+  <img src="./assets/wave-divider.svg" alt="" width="100%" />
+</p>
+
 ## Recursos Principais
 
 | Módulo | O que entrega |

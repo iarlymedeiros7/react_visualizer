@@ -272,6 +272,61 @@
     }
     .code-box .cm { color: #64748b; }
 
+    .real-stage {
+      padding: 12px;
+      border-radius: 22px;
+      background: rgba(6, 10, 22, 0.82);
+      border: 1px solid rgba(0, 242, 254, 0.28);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.58), 0 0 42px rgba(0, 242, 254, 0.12);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+    .real-stage img {
+      display: block;
+      width: 100%;
+      border-radius: 14px;
+    }
+    .real-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 680px) {
+      .real-grid { grid-template-columns: 1fr; }
+    }
+    .shot-card {
+      padding: 10px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+    }
+    .shot-cap {
+      padding: 10px 6px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .shot-cap span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     footer {
       margin-top: 84px;
       text-align: center;
@@ -287,6 +342,7 @@
     <header>
       <div class="brand"><span class="dot"></span>IAmedeiros <span style="color:var(--emerald)">Pulse</span></div>
       <nav class="nav-links">
+        <a href="#cena-real">Cena Real</a>
         <a href="#recursos">Recursos</a>
         <a href="#motores">Motores GPU</a>
         <a href="#inicio-rapido">Como rodar</a>
@@ -315,6 +371,32 @@
         </div>
       </div>
     </main>
+
+    <section id="cena-real">
+      <h2 class="sec-title">Cena Real da Aplicação</h2>
+      <p class="sec-sub">Captura direta do motor WebGL pulsando ao vivo com áudio sintetizado (118 BPM) — zero mockups.</p>
+      <div class="real-stage">
+        <img src="../assets/pulse-live-demo.gif" alt="IAmedeiros Pulse pulsando ao vivo" loading="eager" />
+      </div>
+      <div class="real-grid">
+        <figure class="shot-card">
+          <img src="../assets/scene-shockwave.png" alt="Shockwave Trap" loading="lazy" />
+          <figcaption class="shot-cap">Shockwave Trap<span>Barras cápsula neon &amp; impacto no grave</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="../assets/scene-lava.png" alt="Lava Lamp Gelatina" loading="lazy" />
+          <figcaption class="shot-cap">Lava Lamp — Gelatina Translúcida<span>Metaballs GLSL com fusão suave (smin)</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="../assets/scene-worship.png" alt="Adoração Celestial" loading="lazy" />
+          <figcaption class="shot-cap">Adoração Celestial<span>Raios de luz dourados &amp; ondas de seda</span></figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="../assets/scene-aurora.png" alt="Fitas Aurora" loading="lazy" />
+          <figcaption class="shot-cap">Fitas Aurora — Seda Cósmica<span>Cortinas fluidas luminosas reativas</span></figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section id="recursos">
       <h2 class="sec-title">Feito para criadores de vídeo e música</h2>
