@@ -1,60 +1,83 @@
-# IAmedeiros Pulse
+<p align="center">
+  <img src="./assets/hero-pulse.svg" alt="IAmedeiros Pulse — Visualizador WebGL de Áudio" width="100%" />
+</p>
 
-Gerador de vídeos musicais e visualizador de áudio em tempo real construído com **React 19**, **TypeScript**, **Vite**, **WebGL (GLSL)** e exportação local em **MP4 (WebCodecs / FFmpeg)**.
+<p align="center">
+  <a href="./docs/index.html"><strong>🌐 Abrir Página Animada Interativa (docs/index.html)</strong></a>
+  &nbsp;·&nbsp;
+  <strong>React 19</strong>
+  &nbsp;·&nbsp;
+  <strong>TypeScript</strong>
+  &nbsp;·&nbsp;
+  <strong>WebGL GLSL</strong>
+  &nbsp;·&nbsp;
+  <strong>WebCodecs MP4</strong>
+</p>
 
-## Recursos principais
+<p align="center">
+  <img src="./assets/wave-divider.svg" alt="" width="100%" />
+</p>
 
-- **Motor GPU WebGL multi-composição** (`src/engine/pulse/PulseWebGLEngine.ts`) com texturas procedurais geradas diretamente na memória (100% offline, zero dependências externas de imagem).
-- **Análise DSP de áudio em tempo real** (`src/engine/pulse/PulseAudioProvider.ts`): FFT 4096 bins, detecção de *beat*, separação por bandas (**Todas | Beat | Grave | Médio | Agudo**), atraso acumulado para ondas em cascata e *waveform* PCM para osciloscópio real.
-- **Modelos de ondas e barras**: `Line` (morph líquido), `Bars`, `RoundBars`, `SharpBars`, `CapsuleBars`, `PeakBars`, `DualMirrorBars` e `Oscilloscope` (circular 360° e linear).
-- **Partículas e shaders GLSL originais**:
-  - **Bio-fluidos**: `MetaballsGoo` (*lava lamp* com `smin`), `AmoebaBlob`, `GooeyOrbiters` e `SynapseGoo`.
-  - **Atmosféricos & dinâmicos**: `OrganicFloat` (*Simplex Noise*), `BoilingOrbit`, `CircleOrbit`, `FireworksBurst`, `DnaHelix`, `MatrixRain` e `AuroraRibbons`.
-- **Câmera, Atmosfera & Cinema FX**: `God Rays`, `Shockwave` expansivo no grave, `Camera Shake`, `Bass Zoom`, `Glitch`, `Scanlines (VHS/CRT)`, `Grão de Filme`, `Vinheta Óptica` e `Fade-in / Fade-out`.
-- **Mídia & Exportação**:
-  - Imagens **ou vídeos em loop (MP4 / WebM / MOV)** no plano de fundo com ajuste independente por formato (`16:9`, `9:16`, `1:1`).
-  - **Chroma Key** (`Verde`, `Azul`, `Preto`) para facilitar a composição em editores externos.
-  - Exportação **MP4** no navegador via **WebCodecs (`mp4-muxer`)** ou via servidor local Node + FFmpeg.
-- **Presets modulares**: 30 cenas originais prontas + inserção/mesclagem de componentes individuais, todos editáveis na aba **Camadas**.
+## Sobre o Projeto
 
-## Como executar
+O **IAmedeiros Pulse** é um gerador de vídeos musicais e visualizador de áudio em tempo real feito com **React 19**, **TypeScript**, **Vite** e **WebGL (GLSL)**. Todo o processamento gráfico e a exportação em **MP4** acontecem localmente na máquina do usuário, com **texturas procedurais 100% offline** (zero dependências externas de imagem).
+
+## Recursos Principais
+
+| Módulo | O que entrega |
+| :--- | :--- |
+| **Motor WebGL Multi-Composição** | `src/engine/pulse/PulseWebGLEngine.ts` com blur multi-camada, blending aditivo e texturas procedurais geradas na memória |
+| **Áudio DSP em Tempo Real** | FFT 4096 bins, detecção de *beat*, atraso acumulado e seletor por banda (**Todas · Beat · Grave · Médio · Agudo**) |
+| **Ondas & Barras (8 modos)** | `Line` (morph líquido), `Bars`, `RoundBars`, `SharpBars`, `CapsuleBars`, `PeakBars`, `DualMirrorBars` e `Oscilloscope` (PCM circular e linear) |
+| **Bio-Fluidos GLSL** | `MetaballsGoo` (*lava lamp* com `smin`), `AmoebaBlob`, `GooeyOrbiters` e `SynapseGoo` |
+| **Partículas & Atmosfera** | `OrganicFloat` (*Simplex Noise*), `BoilingOrbit`, `CircleOrbit`, `FireworksBurst`, `DnaHelix`, `MatrixRain` e `AuroraRibbons` |
+| **Câmera & Cinema FX** | `God Rays`, `Shockwave` expansivo no grave, `Camera Shake`, `Bass Zoom`, `Glitch`, `Scanlines (VHS/CRT)`, `Grão de Filme`, `Vinheta Óptica` e `Fade-in / Fade-out` |
+| **Fundo Vídeo & Chroma Key** | Suporte a **MP4 / WebM / MOV em loop** por formato (`16:9`, `9:16`, `1:1`) e **Chroma Key** (`Verde`, `Azul`, `Preto`) |
+| **Exportação MP4 Local** | WebCodecs direto no navegador (`mp4-muxer`) ou servidor local Node + FFmpeg |
+
+<p align="center">
+  <img src="./assets/wave-divider.svg" alt="" width="100%" />
+</p>
+
+## Como Executar
 
 ### Requisitos
-- Node.js 18+
-- (Opcional) `ffmpeg` no `PATH` para exportação via servidor local
-
-### Instalação e desenvolvimento
+- **Node.js 18+**
+- *(Opcional)* `ffmpeg` no `PATH` para renderização via servidor local
 
 ```bash
+# Instalar dependências
 npm install
+
+# Frontend em tempo real (http://localhost:1212)
 npm run dev
-```
 
-Para subir frontend (`:1212`) e servidor local de renderização (`:1313`) juntos:
-
-```bash
+# Frontend (:1212) + Servidor de render (:1313)
 npm run dev:all
-```
 
-### Build de produção
-
-```bash
+# Build de produção
 npm run build
 ```
 
-## Estrutura do projeto
+## Página Animada (`docs/index.html`)
+
+O repositório inclui uma página institucional **animada e interativa** em [`docs/index.html`](./docs/index.html) (Canvas 2D + CSS puro, zero CDNs). Você pode abri-la direto no navegador localmente ou publicá-la em qualquer hospedagem estática (GitHub Pages quando público, Vercel, Netlify ou Cloudflare Pages).
+
+## Estrutura
 
 ```text
+assets/              Banner SVG animado e divisores usados no README
+docs/                Página animada interativa (HTML5 Canvas + CSS)
+public/defaults/     Logo e plano de fundo padrão da aplicação
+server/              Servidor Express opcional para stream e render FFmpeg
 src/
-  components/        Interface modular (palco, painel lateral, inspetor de camadas, modais)
+  components/        Interface modular (palco, inspetor, modais e presets)
   engine/
-    audio/           Wrapper Web Audio API
+    audio/           Web Audio API
     pulse/           Motor WebGL, DSP, parser de cenas, presets e texturas procedurais
-    hyperframes/     Tipos de overlays gráficos (cartão de título, barra de progresso, selo)
+    hyperframes/     Tipos de overlays gráficos
   hooks/             Exportação WebCodecs MP4, servidor local e estado de mídia
   presets/           Conversores de presets
-server/              Servidor Express opcional para stream de preview e render via FFmpeg
-public/defaults/     Logo e plano de fundo padrão da aplicação
 ```
 
 ## Licença

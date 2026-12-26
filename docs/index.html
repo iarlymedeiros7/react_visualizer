@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAmedeiros Pulse — Estúdio WebGL de Visualização de Áudio</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --card: rgba(12, 18, 34, 0.72);
+      --border: rgba(255, 255, 255, 0.1);
+      --emerald: #34d399;
+      --cyan: #00f2fe;
+      --violet: #a855f7;
+      --amber: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 84px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(6, 10, 20, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.55; } }
+
+    .nav-links { display: flex; gap: 18px; font-size: 13px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .hero {
+      min-height: 76vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: 36px;
+      padding: 56px 0 36px;
+    }
+    .hero-copy {
+      text-align: left;
+      padding: 18px 0;
+    }
+    .hero-stage-spacer {
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 12px;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 16px; padding-top: 40px; }
+      .hero-copy { text-align: center; }
+      .hero-copy .cta-row { justify-content: center; }
+      .hero-stage-spacer { min-height: 290px; }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a5f3fc;
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      margin-bottom: 24px;
+      animation: float 4.5s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    h1 {
+      font-size: clamp(42px, 7.2vw, 82px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.03;
+      max-width: 900px;
+      background: linear-gradient(120deg, #ffffff 10%, #a7f3d0 42%, #00f2fe 70%, #c084fc 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 220% center; } }
+
+    .subtitle {
+      margin-top: 20px;
+      max-width: 650px;
+      font-size: clamp(16px, 2vw, 20px);
+      color: #cbd5e1;
+    }
+
+    .cta-row {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-start;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary {
+      color: #041016;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      box-shadow: 0 12px 36px rgba(0, 242, 254, 0.26);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(0, 242, 254, 0.38); }
+    .btn-ghost {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+
+    .mode-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: rgba(6, 10, 22, 0.78);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      color: #fff;
+      background: rgba(0, 242, 254, 0.16);
+      border-color: rgba(0, 242, 254, 0.45);
+    }
+
+    section { margin-top: 72px; }
+    .sec-title {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .sec-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 600px;
+      margin: 0 auto 34px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 242, 254, 0.42);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .b-em { background: rgba(52,211,153,0.16); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+    .b-cy { background: rgba(0,242,254,0.14); color: #67e8f9; border: 1px solid rgba(0,242,254,0.35); }
+    .b-vi { background: rgba(168,85,247,0.16); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+    .b-am { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.35); }
+
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+
+    .code-box {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 22px 26px;
+      border-radius: 18px;
+      background: rgba(5, 9, 18, 0.88);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      color: #a5f3fc;
+      overflow-x: auto;
+      line-height: 1.85;
+    }
+    .code-box .cm { color: #64748b; }
+
+    footer {
+      margin-top: 84px;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span>IAmedeiros <span style="color:var(--emerald)">Pulse</span></div>
+      <nav class="nav-links">
+        <a href="#recursos">Recursos</a>
+        <a href="#motores">Motores GPU</a>
+        <a href="#inicio-rapido">Como rodar</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="hero-copy">
+        <div class="pill">React 19 · WebGL GLSL · WebCodecs MP4</div>
+        <h1>Transforme áudio em arte viva na GPU</h1>
+        <p class="subtitle">
+          Visualizador de música e gerador de vídeos em tempo real com shaders fluidos, partículas orgânicas,
+          seletor de bandas por camada, Chroma Key e exportação local em MP4.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#inicio-rapido">Começar agora</a>
+          <a class="btn btn-ghost" href="#motores">Explorar efeitos</a>
+        </div>
+      </div>
+      <div class="hero-stage-spacer">
+        <div class="mode-switch" role="tablist" aria-label="Modo de demonstração">
+          <button class="mode-btn active" data-mode="orb">Orbe Cápsula</button>
+          <button class="mode-btn" data-mode="aurora">Fitas Aurora</button>
+          <button class="mode-btn" data-mode="jelly">Gelatina Viva</button>
+          <button class="mode-btn" data-mode="worship">Luz Celestial</button>
+        </div>
+      </div>
+    </main>
+
+    <section id="recursos">
+      <h2 class="sec-title">Feito para criadores de vídeo e música</h2>
+      <p class="sec-sub">Tudo processado localmente no navegador com aceleração de hardware e texturas procedurais 100% offline.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge b-em">Áudio DSP</span>
+          <h3>Bandas por camada</h3>
+          <p>Escolha <strong>Todas</strong>, <strong>Beat</strong>, <strong>Grave</strong>, <strong>Médio</strong> ou <strong>Agudo</strong> individualmente em cada onda, partícula ou efeito.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-cy">Vídeo & Chroma</span>
+          <h3>Fundo MP4/WebM + Chroma Key</h3>
+          <p>Carregue vídeos em loop no fundo com velocidade e recorte, ou ative fundo verde/azul/preto para editar no Premiere ou CapCut.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-vi">Cinema FX</span>
+          <h3>Atmosfera cinematográfica</h3>
+          <p>God Rays rotativos, Shockwave no grave, Camera Shake, Bass Zoom, Glitch, Scanlines, Grão de Filme e Vinheta óptica.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-am">Exportação</span>
+          <h3>MP4 rápido com WebCodecs</h3>
+          <p>Renderização direta via GPU com <code>mp4-muxer</code> em 16:9, 9:16 ou 1:1 — ou via servidor local Node + FFmpeg.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="motores">
+      <h2 class="sec-title">30 Presets Originais & Motores GPU</h2>
+      <p class="sec-sub">Combine camadas livremente, edite paletas de cores e alterne entre dezenas de estilos modulares.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge b-cy">Ondas</span>
+          <h3>8 modos de espectro</h3>
+          <p>Onda líquida em morph, Barras, Round, Sharp, Cápsula Neon, Peak-Hold, Dual Mirror e Osciloscópio real PCM.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-vi">Bio-Fluidos</span>
+          <h3>Metaballs & Ameba GLSL</h3>
+          <p>Gelatina translúcida com fusão suave (<code>smin</code>), membrana elástica 360°, gotas viscosas e sinapses de plasma.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-em">Partículas</span>
+          <h3>Movimento orgânico</h3>
+          <p>Névoa <em>Simplex Noise</em>, partículas fervendo, órbita central, fogos no beat, hélice DNA 3D, chuva digital e fitas aurora.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="inicio-rapido">
+      <h2 class="sec-title">Execute em segundos</h2>
+      <p class="sec-sub">Zero dependências externas de imagem — tudo roda direto do repositório.</p>
+      <div class="code-box">
+        <span class="cm"># Instalar dependências</span><br/>
+        npm install<br/><br/>
+        <span class="cm"># Subir frontend em tempo real (:1212)</span><br/>
+        npm run dev<br/><br/>
+        <span class="cm"># Build de produção</span><br/>
+        npm run build
+      </div>
+    </section>
+
+    <footer>IAmedeiros Pulse · Renderização WebGL em tempo real · Uso privado</footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, DPR = 1, t = 0;
+    let mode = 'orb';
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+
+    const PALETTES = {
+      orb: ['#34d399', '#00f2fe', '#c084fc', '#ff2a85'],
+      aurora: ['#34d399', '#22d3ee', '#a855f7', '#ff2a85'],
+      jelly: ['#00f2fe', '#a855f7', '#ff2a85', '#fef08a'],
+      worship: ['#fffbeb', '#fde68a', '#fbbf24', '#60a5fa'],
+    };
+
+    const particles = Array.from({ length: 75 }, (_, i) => ({
+      a: (i / 75) * Math.PI * 2,
+      r: 0.16 + Math.random() * 0.42,
+      s: 1.4 + Math.random() * 3.2,
+      sp: (Math.random() * 0.35 + 0.15) * (Math.random() < 0.5 ? 1 : -1),
+      ph: Math.random() * Math.PI * 2,
+    }));
+
+    function resize() {
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * DPR;
+      canvas.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', (e) => {
+      mouse.tx = (e.clientX / W - 0.5) * 28;
+      mouse.ty = (e.clientY / H - 0.5) * 22;
+    });
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        mode = btn.dataset.mode;
+      });
+    });
+    resize();
+
+    function frame() {
+      t += 0.016;
+      mouse.x += (mouse.tx - mouse.x) * 0.05;
+      mouse.y += (mouse.ty - mouse.y) * 0.05;
+      const pal = PALETTES[mode];
+      const wide = W > 860;
+      const cx = (wide ? W * 0.72 : W * 0.5) + mouse.x;
+      const cy = (wide ? Math.min(H * 0.44, 340) : Math.min(H * 0.62, 520)) + mouse.y;
+      const minD = wide ? Math.min(W * 0.55, H) : Math.min(W, H);
+      const beat = Math.pow(Math.max(0, Math.sin(t * 2.8)), 3);
+
+      // Deep ambient backdrop
+      const bg = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(W, H) * 0.72);
+      bg.addColorStop(0, mode === 'worship' ? 'rgba(69, 42, 8, 0.34)' : 'rgba(12, 42, 62, 0.36)');
+      bg.addColorStop(0.55, 'rgba(6, 10, 22, 0.94)');
+      bg.addColorStop(1, '#04070e');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      // God Rays for Worship / Aurora
+      if (mode === 'worship' || mode === 'aurora') {
+        const rayCount = 12;
+        for (let i = 0; i < rayCount; i++) {
+          const ang = (i / rayCount) * Math.PI * 2 + t * 0.14;
+          const rg = ctx.createRadialGradient(cx, cy, 20, cx, cy, minD * 0.65);
+          rg.addColorStop(0, mode === 'worship' ? 'rgba(251,191,36,0.12)' : 'rgba(34,211,238,0.08)');
+          rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(ang);
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, minD * 0.68, -0.09, 0.09);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Flowing Aurora ribbons
+      if (mode === 'aurora') {
+        for (let r = 0; r < 3; r++) {
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 24) {
+            const y = cy + (r - 1) * 65 + Math.sin(x * 0.005 + t * (1.2 + r * 0.35) + r) * (42 + beat * 20);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = pal[r];
+          ctx.globalAlpha = 0.22;
+          ctx.lineWidth = 26;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Floating organic bokeh particles
+      for (const p of particles) {
+        p.a += p.sp * 0.008;
+        const rr = minD * p.r * (1 + Math.sin(t * 0.7 + p.ph) * 0.06 + beat * 0.05);
+        const px = cx + Math.cos(p.a) * rr * 1.25;
+        const py = cy + Math.sin(p.a) * rr * 0.85;
+        const al = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.8 + p.ph));
+        const g = ctx.createRadialGradient(px, py, 0, px, py, p.s * 5);
+        g.addColorStop(0, pal[Math.floor(p.ph * 2) % pal.length]);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = al;
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(px, py, p.s * 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Central Orb / Jelly Blobs
+      const baseR = minD * (0.145 + beat * 0.015);
+      if (mode === 'jelly') {
+        for (let i = 0; i < 6; i++) {
+          const ang = t * (0.65 + i * 0.08) + (i * Math.PI * 2) / 6;
+          const dist = baseR * (1.2 + Math.sin(t * 1.6 + i * 1.9) * 0.42);
+          const bx = cx + Math.cos(ang) * dist;
+          const by = cy + Math.sin(ang) * dist;
+          const br = 26 + Math.sin(t * 2.2 + i) * 8 + beat * 10;
+          const bg2 = ctx.createRadialGradient(bx - br * 0.28, by - br * 0.3, 2, bx, by, br * 1.45);
+          bg2.addColorStop(0, 'rgba(255,255,255,0.75)');
+          bg2.addColorStop(0.35, pal[i % pal.length]);
+          bg2.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bg2;
+          ctx.beginPath();
+          ctx.arc(bx, by, br * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Spectrum Bars Ring
+      const bars = 64;
+      for (let i = 0; i < bars; i++) {
+        const ang = (i / bars) * Math.PI * 2 + t * 0.22;
+        const n = 0.5 + 0.5 * Math.sin(i * 0.45 + t * 4.2) * Math.cos(i * 0.18 - t * 2.4);
+        const len = (mode === 'worship' ? 14 : 26) * n + beat * 28 * Math.pow(n, 1.4) + 5;
+        const r0 = baseR + 14;
+        const r1 = r0 + len;
+        ctx.strokeStyle = pal[i % pal.length];
+        ctx.globalAlpha = mode === 'worship' ? 0.55 : 0.72;
+        ctx.lineWidth = mode === 'orb' ? 4 : 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+        ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Subtle glowing halo ring
+      const ring = ctx.createRadialGradient(cx, cy, baseR * 0.75, cx, cy, baseR * 1.38);
+      ring.addColorStop(0, 'rgba(0,0,0,0)');
+      ring.addColorStop(0.55, mode === 'worship' ? 'rgba(251,191,36,0.28)' : 'rgba(0,242,254,0.25)');
+      ring.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = ring;
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseR * 1.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
