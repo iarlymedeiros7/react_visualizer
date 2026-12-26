@@ -3,7 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="./docs/index.html"><strong>🌐 Abrir Página Animada Interativa (docs/index.html)</strong></a>
+  <a href="https://iarlymedeiros7.github.io/react_visualizer/docs/"><strong>🌐 Abrir Página Animada ao Vivo (GitHub Pages)</strong></a>
+  &nbsp;·&nbsp;
+  <strong>Apache 2.0</strong>
   &nbsp;·&nbsp;
   <strong>React 19</strong>
   &nbsp;·&nbsp;
